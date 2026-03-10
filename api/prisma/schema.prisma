@@ -1,0 +1,105 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                String        @id @default(uuid())
+  email             String        @unique
+  password          String
+  role              String        @default("buyer")
+  name              String
+  phone             String?       @unique
+  status            String        @default("active")
+  rera              String?
+  city              String?
+  suspensionHistory Json?
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+  bookmarks         Bookmark[]
+  projects          Project[]
+  requirements      Requirement[]
+}
+
+model Project {
+  id          String   @id @default(uuid())
+  name        String
+  location    String
+  builderId   String
+  description String?
+  status      String   @default("active")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  plots       Plot[]
+  builder     User     @relation(fields: [builderId], references: [id])
+}
+
+model Plot {
+  id             String     @id @default(uuid())
+  plotNumber     String
+  phaseName      String
+  projectId      String
+  length         Float
+  breadth        Float
+  unit           String     @default("Feet")
+  areaSqft       Float
+  areaSqm        Float
+  price          Float
+  facing         String
+  availability   String     @default("Available")
+  shortlistCount Int        @default(0)
+  lastUpdated    DateTime   @default(now())
+  createdAt      DateTime   @default(now())
+  updatedAt      DateTime   @updatedAt
+  bookmarks      Bookmark[]
+  matches        Match[]
+  project        Project    @relation(fields: [projectId], references: [id])
+}
+
+model Requirement {
+  id          String   @id @default(uuid())
+  buyerId     String
+  location    String
+  budgetMin   Float
+  budgetMax   Float
+  sizeMin     Float?
+  sizeMax     Float?
+  facing      String?  @default("Any")
+  amenities   Json?
+  timeline    String?
+  fundingType String?
+  status      String   @default("Active")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  matches     Match[]
+  buyer       User     @relation(fields: [buyerId], references: [id])
+}
+
+model Match {
+  id            String      @id @default(uuid())
+  requirementId String
+  plotId        String
+  score         Float
+  status        String      @default("pending")
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+  plot          Plot        @relation(fields: [plotId], references: [id])
+  requirement   Requirement @relation(fields: [requirementId], references: [id])
+
+  @@unique([requirementId, plotId])
+}
+
+model Bookmark {
+  id        String   @id @default(uuid())
+  userId    String
+  plotId    String
+  createdAt DateTime @default(now())
+  plot      Plot     @relation(fields: [plotId], references: [id])
+  user      User     @relation(fields: [userId], references: [id])
+
+  @@unique([userId, plotId])
+}

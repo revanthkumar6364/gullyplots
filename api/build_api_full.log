@@ -1,0 +1,23 @@
+
+> api@0.0.1 build
+> nest build
+
+[96msrc/matching/matching.module.ts[0m:[93m2[0m:[93m10[0m - [91merror[0m[90m TS2305: [0mModule '"./matching.service"' has no exported member 'MatchingService'.
+
+[7m2[0m import { MatchingService } from './matching.service';
+[7m [0m [91m         ~~~~~~~~~~~~~~~[0m
+[96msrc/plots/plots.module.ts[0m:[93m2[0m:[93m10[0m - [91merror[0m[90m TS2305: [0mModule '"./plots.service"' has no exported member 'PlotsService'.
+
+[7m2[0m import { PlotsService } from './plots.service';
+[7m [0m [91m         ~~~~~~~~~~~~[0m
+[96msrc/projects/projects.module.ts[0m:[93m2[0m:[93m10[0m - [91merror[0m[90m TS2305: [0mModule '"./projects.service"' has no exported member 'ProjectsService'.
+
+[7m2[0m import { ProjectsService } from './projects.service';
+[7m [0m [91m         ~~~~~~~~~~~~~~~[0m
+[96msrc/projects/projects.module.ts[0m:[93m3[0m:[93m10[0m - [91merror[0m[90m TS2305: [0mModule '"./projects.controller"' has no exported member 'ProjectsController'.
+
+[7m3[0m import { ProjectsController } from './projects.controller';
+[7m [0m [91m         ~~~~~~~~~~~~~~~~~~[0m
+
+Found 4 error(s).
+
